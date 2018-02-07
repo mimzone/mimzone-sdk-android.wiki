@@ -1,6 +1,4 @@
-# Introduction
-
-## How to add the mim.zone SDK to your app
+## Adding the mim.zone SDK to your app
 
 If your app contains an 'application' class, make the changes outlined below:
 
@@ -25,9 +23,8 @@ YourApplication extends SDKApplication {
 
 ```
 
-## How to initialize and start/stop mining
+## Initializing the SDK
 
-#### Initialize the SDK
 > TIP: for better performance, initialize the SDK inside a service instead of an activity
 
 - In the `onCreate()` function of a service (or an activity):
@@ -89,7 +86,7 @@ public class YourService extends Service implements WorkListener {
 }
 ```
 
-#### Start / Stop the miner anytime inside your code
+## Starting/Stopping the miner
 
 - **Start the miner**
 
@@ -102,7 +99,6 @@ if (sdk != null && sdk.isServiceReady()) {
 	sdk.start(time, miningLevel)
 	// or
 	sdk.start(time, miningLevel, powerState, connectionType);
-	// εδω ισως να βαλουμε links απο τις κλασεις που θα βαζει πχ. (MiningLevel.java)
     } catch (SDKException sdkE) {
         sdkE.printStackTrace();
     }
