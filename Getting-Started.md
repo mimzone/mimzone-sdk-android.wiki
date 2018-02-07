@@ -1,14 +1,32 @@
 ## Adding the mim.zone SDK to your app
 
+Enable multidex in your `build.gradle` file:
+```Gradle
+android {
+    defaultConfig {
+	// code...
+	multiDexEnabled true
+    }
+    // code...
+    compileOptions {
+	sourceCompatibility JavaVersion.VERSION_1_8
+	targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+    dependencies {
+    // code...
+    implementation project(':sdk_name')
+}
+
+```
+
 If your app contains an 'application' class, make the changes outlined below:
 
 1. In the `YourApplication.java` file of your project:
 
 ```Java
-YourApplication extends SDKApplication {
-
-    // code
-
+public class YourApplication extends SDKApplication {
+    // code...
 }
 ```
 2. In your `AndroidManifest.xml` file, add the `tools:replace="android:name"` line in the application tag
@@ -20,7 +38,6 @@ YourApplication extends SDKApplication {
     ...
     ...
     tools:replace="android:name">
-
 ```
 
 ## Initializing the SDK
@@ -31,12 +48,10 @@ YourApplication extends SDKApplication {
 
 ```Java
 @Override
-    public void onCreate() {
-
-	SDK sdk = SDK.getInstance();
-	sdk.setWorkListener(this);
-	sdk.setMimZoneServerUrl(""); // set server url
-	sdk.init("api_key","secret", PowerState.Any, ConnectionType.Any);
+public void onCreate() {
+    SDK sdk = SDK.getInstance();
+    sdk.setWorkListener(this);
+    sdk.init("api_key","secret", PowerState.Any, ConnectionType.Any);
 }
 ```
 
