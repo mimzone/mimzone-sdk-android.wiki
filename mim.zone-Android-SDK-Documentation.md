@@ -50,41 +50,41 @@ public class YourService extends Service implements WorkListener {
 
     @Override
     public void onStarted() {
-			// mining has been started
+        // mining has been started
     }
 
     @Override
     public void onInitialized() {
-			// SDK has been initialized successfully
-			// and is ready for use sdk.start(time)
-			if (sdk != null && sdk.isServiceReady()) {
-				try {
-				// start mining with
-				// time == infinite,
-				// mining level == High,
-				// power state == Charging,
-				// connection type == Any {Wireless or MobileData}
-						sdk.start(Time.Infinite, WorkLevel.High, PowerState.Charging, ConnectionType.Any);
+        // SDK has been initialized successfully
+        // and is ready for use sdk.start(time)
+        if (sdk != null && sdk.isServiceReady()) {
+            try {
+	        // start mining with
+		// time == infinite,
+		// mining level == High,
+		// power state == Charging,
+		// connection type == Any {Wireless or MobileData}
+		sdk.start(Time.Infinite, WorkLevel.High, PowerState.Charging, ConnectionType.Any);
 
-                    // alternatively, you can use
-                    // 1. sdk.start(time)
-                    // 2. sdk.start(time, miningLevel)
-                } catch (SDKException sdkE) {
-                    sdkE.printStackTrace();
-                }
+                // alternatively, you can use
+                // 1. sdk.start(time)
+                // 2. sdk.start(time, miningLevel)
+            } catch (SDKException sdkE) {
+                sdkE.printStackTrace();
             }
+        }
     }
 
     @Override
     public void onProgress(int rate) {
-			// mininig has started
+        // mininig has started
     }
 
     @Override
     public void onCompleted(boolean interrupted) {
-			// mining has been completed
-			// @param interrupted true is interrupted from user,
-			// false is interrupted from timer you set in start()
+        // mining has been completed
+        // @param interrupted true is interrupted from user,
+        // false is interrupted from timer you set in start()
     }
 }
 ```
@@ -113,12 +113,10 @@ if (sdk != null && sdk.isServiceReady()) {
 - **Stop the miner**
 
 ```Java
-			if (sdk != null) {
-				sdk.stop();
-			}
+if (sdk != null) {
+    sdk.stop();
+}
 ```
-
-
 
 
 ## **Optional** 
