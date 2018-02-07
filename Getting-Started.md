@@ -33,10 +33,10 @@ YourApplication extends SDKApplication {
 @Override
     public void onCreate() {
 
-		SDK sdk = SDK.getInstance();
-		sdk.setWorkListener(this);
-		sdk.setMimZoneServerUrl(""); // set server url
-		sdk.init("api_key","secret", PowerState.Any, ConnectionType.Any);
+	SDK sdk = SDK.getInstance();
+	sdk.setWorkListener(this);
+	sdk.setMimZoneServerUrl(""); // set server url
+	sdk.init("api_key","secret", PowerState.Any, ConnectionType.Any);
 }
 ```
 
