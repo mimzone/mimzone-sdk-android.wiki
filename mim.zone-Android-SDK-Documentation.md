@@ -4,19 +4,18 @@
 
 If your app contains an 'application' class, make the changes outlined below:
 
-1. In YourApplication.java
+1. In the `YourApplication.java` file of your project:
 
-```
+```Java
 YourApplication extends SDKApplication {
 
     // code
 
 }
 ```
-2. AndroidManifest.xml 
-    Add `tools:replace="android:name"` line in application tag
+2. In your `AndroidManifest.xml` file, add the `tools:replace="android:name"` line in the application tag
 
-```
+```XML
 <application
     android:name="your.package.YourApplication"
     ...
@@ -27,12 +26,13 @@ YourApplication extends SDKApplication {
 ```
 
 ## Miner SDK implementation
-** initialize sdk **
-> tip: for better performance, init sdk inside a service instead of activity
 
-- In 'onCreate' of Service (or activity) init SDK
+### Initialize the SDK
+> TIP: for better performance, initialize the SDK inside a service instead of an activity
 
-```
+- In the `onCreate` function of a service (or an activity):
+
+```Java
 @Override
     public void onCreate() {
 
@@ -43,9 +43,9 @@ YourApplication extends SDKApplication {
 }
 ```
 
-- Inside YourService.java (or YourActivity.java) implement 'WorkListener'
+- Inside `YourService.java` (or `YourActivity.java`) implement `WorkListener`
 
-```
+```Java
 public class YourService extends Service implements WorkListener {
 
     @Override
@@ -89,11 +89,11 @@ public class YourService extends Service implements WorkListener {
 }
 ```
 
-###### Start / Stop miner anytime inside your code
+###### Start / Stop the miner anytime inside your code
 
-- Start miner
+- **Start the miner**
 
-```
+```Java
 		 // code ...
 	  if (sdk != null && sdk.isServiceReady()) {
 			try {
@@ -110,9 +110,9 @@ public class YourService extends Service implements WorkListener {
  // code ...
 ```
 
-- Stop miner
+- **Stop the miner**
 
-```
+```Java
 			if (sdk != null) {
 				sdk.stop();
 			}
