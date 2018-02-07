@@ -25,12 +25,12 @@ YourApplication extends SDKApplication {
 
 ```
 
-## Miner SDK implementation
+## How to initialize and start/stop mining
 
-### Initialize the SDK
+#### Initialize the SDK
 > TIP: for better performance, initialize the SDK inside a service instead of an activity
 
-- In the `onCreate` function of a service (or an activity):
+- In the `onCreate()` function of a service (or an activity):
 
 ```Java
 @Override
@@ -89,7 +89,7 @@ public class YourService extends Service implements WorkListener {
 }
 ```
 
-###### Start / Stop the miner anytime inside your code
+#### Start / Stop the miner anytime inside your code
 
 - **Start the miner**
 
