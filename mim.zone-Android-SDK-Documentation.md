@@ -94,20 +94,20 @@ public class YourService extends Service implements WorkListener {
 - **Start the miner**
 
 ```Java
-		 // code ...
-	  if (sdk != null && sdk.isServiceReady()) {
-			try {
-				sdk.start(time)
-				 // or
-				sdk.start(time, miningLevel)
-				// or
-				sdk.start(time, miningLevel, powerState, connectionType);
-				// εδω ισως να βαλουμε links απο τις κλασεις που θα βαζει πχ. (MiningLevel.java)
-                } catch (SDKException sdkE) {
-                    sdkE.printStackTrace();
-                }
-            }
- // code ...
+// code...
+if (sdk != null && sdk.isServiceReady()) {
+    try {
+        sdk.start(time)
+	// or
+	sdk.start(time, miningLevel)
+	// or
+	sdk.start(time, miningLevel, powerState, connectionType);
+	// εδω ισως να βαλουμε links απο τις κλασεις που θα βαζει πχ. (MiningLevel.java)
+    } catch (SDKException sdkE) {
+        sdkE.printStackTrace();
+    }
+}
+// code...
 ```
 
 - **Stop the miner**
