@@ -1,4 +1,4 @@
-# Introduction
+# Getting Started
 
 ## How to add the mim.zone SDK to your app
 
